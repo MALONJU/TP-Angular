@@ -4,6 +4,7 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { UserContextService } from '../../services/user-context.service';
 
 @Component({
   selector: 'app-profile',
@@ -18,7 +19,7 @@ export class ProfileComponent implements OnInit {
   showDeleteModal = false;
   updateForm: FormGroup;
 
-  constructor(private userService: UserService, private authService: AuthService, private router: Router, private formBuilder: FormBuilder) {
+  constructor(private userService: UserService, private authService: AuthService, private router: Router, private formBuilder: FormBuilder, private userContext: UserContextService) {
     this.updateForm = this.formBuilder.group({
       name: [''],
       email: ['', [Validators.email]],
@@ -34,9 +35,11 @@ export class ProfileComponent implements OnInit {
     this.userService.getProfile().subscribe({
       next: (user) => {
         this.profile = user;
+        this.userContext.setUser(user);
       },
       error: (err) => {
         this.profile = null;
+        this.userContext.clearUser();
         console.error('Error loading profile:', err);
       }
     });
@@ -50,6 +53,7 @@ export class ProfileComponent implements OnInit {
     this.userService.updateProfile(UserData).subscribe({
       next: (updatedUser) => {
         this.profile = updatedUser;
+        this.userContext.setUser(updatedUser);
         this.closeUpdateModal();
       },
       error: (err) => {
@@ -63,6 +67,7 @@ export class ProfileComponent implements OnInit {
       next: () => {
         this.showDeleteModal = false;
         this.authService.logout();
+        this.userContext.clearUser();
         this.profile = null;
         this.router.navigate(['/login']);
       },

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { UserContextService } from '../../services/user-context.service';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +21,8 @@ export class LoginComponent {
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private userContext: UserContextService
   ) {
     this.loginForm = this.formBuilder.group({
       email: ['', [Validators.required, Validators.email]],
@@ -38,7 +40,10 @@ export class LoginComponent {
 
     const { email, password } = this.loginForm.value;
     this.authService.login({ email, password }).subscribe({
-      next: () => {
+      next: (res) => {
+        if (res?.user) {
+          this.userContext.setUser(res.user);
+        }
         this.router.navigate(['/home']);
       },
       error: (error) => {

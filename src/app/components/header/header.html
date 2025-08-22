@@ -3,6 +3,10 @@
         <div class="logo">
             <a href="/">Angular</a>
         </div>
+        <div class="user-info" *ngIf="user$ | async as user">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-email">{{ user.email }}</span>
+        </div>
         <nav class="nav-links">
             <ul>
                 <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
@@ -15,6 +19,8 @@
 
                 <ng-template #authed>
                     <li><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
+                    <li><a routerLink="/settings" routerLinkActive="active">Settings</a></li>
+                    <li><button type="button" (click)="toggleTheme()">Toggle Theme</button></li>
                     <li><a (click)="logout()">Logout</a></li>
                 </ng-template>
             </ul>

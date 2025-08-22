@@ -1,0 +1,25 @@
+<section class="settings">
+  <h2>Paramètres</h2>
+
+  <div class="theme">
+    <h3>Thème</h3>
+    <div class="theme-options">
+      <label>
+        <input type="radio" name="theme" [checked]="currentTheme === 'light'" (change)="setTheme('light')" />
+        Clair
+      </label>
+      <label>
+        <input type="radio" name="theme" [checked]="currentTheme === 'dark'" (change)="setTheme('dark')" />
+        Sombre
+      </label>
+    </div>
+  </div>
+
+  <div class="user" *ngIf="user$ | async as user">
+    <h3>Utilisateur</h3>
+    <p><strong>Nom</strong>: {{ user.name }}</p>
+    <p><strong>Email</strong>: {{ user.email }}</p>
+  </div>
+</section>
+
+
